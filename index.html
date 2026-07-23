@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empowering the Next Generation — BSIT 1-A · NSTP Group 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --navy-950:#0A1120;
+    --navy-900:#101B33;
+    --navy-800:#182A4C;
+    --navy-700:#233A66;
+    --navy-600:#2F4D80;
+    --gold-300:#E7CD86;
+    --gold-500:#C79A3C;
+    --gold-700:#9C761F;
+    --oxblood-600:#7A2E38;
+    --oxblood-400:#A5495A;
+    --paper:#F1F2EC;
+    --paper-dim:#E7E8DF;
+    --ink-900:#12151C;
+    --ink-700:#33384533;
+    --ink-600:#4A5063;
+    --ink-400:#7A8094;
+    --line:#D5D7CC;
+    --line-dark:#2A3A5C;
+    --shadow-soft: 0 20px 50px -25px rgba(10,17,32,0.35);
+    --ease: cubic-bezier(.16,.84,.44,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink-900);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--gold-300); color:var(--navy-950); }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold-700);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;
+    height:1px;
+    background:var(--gold-500);
+    display:inline-block;
+  }
+
+  p{ line-height:1.7; color:var(--ink-600); font-weight:400; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  section{ position:relative; }
+
+  /* ============ SCROLL PROGRESS ============ */
+  #progress{
+    position:fixed;
+    top:0; left:0;
+    height:2px;
+    width:0%;
+    background:linear-gradient(90deg,var(--gold-500),var(--gold-300));
+    z-index:1000;
+    transition:width .08s linear;
+  }
+
+  /* ============ NAV ============ */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:900;
+    background:rgba(10,17,32,0.78);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(231,205,134,0.12);
+    transition:background .3s var(--ease);
+  }
+  nav{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--paper);
+  }
+  .brand .mark{
+    width:38px; height:38px;
+    border-radius:50%;
+    border:1px solid var(--gold-500);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--gold-300);
+    position:relative;
+    flex-shrink:0;
+  }
+  .brand .mark::before{
+    content:"";
+    position:absolute;
+    inset:-5px;
+    border:1px solid rgba(231,205,134,0.25);
+    border-radius:50%;
+  }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.15; }
+  .brand-text b{ font-family:'Fraunces', serif; font-size:0.92rem; font-weight:600; letter-spacing:0.01em; }
+  .brand-text span{ font-family:'IBM Plex Mono', monospace; font-size:0.62rem; letter-spacing:0.1em; color:var(--gold-300); text-transform:uppercase; }
+
+  .navlinks{
+    display:flex;
+    gap:2px;
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .navlinks a{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:10px 15px;
+    font-size:0.82rem;
+    color:rgba(241,242,236,0.72);
+    font-weight:500;
+    border-radius:30px;
+    transition:color .25s var(--ease), background .25s var(--ease);
+    position:relative;
+  }
+  .navlinks a i{
+    font-style:normal;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.66rem;
+    color:var(--gold-500);
+  }
+  .navlinks a:hover{ color:var(--paper); background:rgba(231,205,134,0.08); }
+  .navlinks a.active{ color:var(--navy-950); background:var(--gold-300); }
+  .navlinks a.active i{ color:var(--navy-800); }
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .nav-toggle span{
+    width:22px; height:1.5px;
+    background:var(--gold-300);
+    display:block;
+    transition:transform .3s var(--ease), opacity .3s var(--ease);
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(199,154,60,0.16), transparent 45%),
+      linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    padding:150px 0 100px;
+    overflow:hidden;
+  }
+  .hero::before{
+    /* blueprint grid — signature architectural motif */
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(231,205,134,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231,205,134,0.055) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 60% at 60% 30%, black 10%, transparent 75%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:center;
+    width:100%;
+  }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold-300);
+    margin-bottom:26px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{ content:""; width:30px; height:1px; background:var(--gold-500); }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.6rem);
+    line-height:1.04;
+    color:#fff;
+    font-weight:600;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--gold-300);
+  }
+  .hero .subtitle{
+    margin-top:24px;
+    font-size:1.18rem;
+    max-width:520px;
+    color:rgba(241,242,236,0.72);
+    line-height:1.65;
+  }
+  .hero-meta{
+    display:flex;
+    gap:28px;
+    margin-top:44px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{
+    border-left:1px solid rgba(231,205,134,0.35);
+    padding-left:14px;
+  }
+  .hero-meta span{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.64rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold-500);
+    margin-bottom:4px;
+  }
+  .hero-meta strong{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1rem;
+    color:#fff;
+  }
+
+  /* seal / signature emblem */
+  .seal-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .seal{
+    width:min(360px, 90%);
+    height:auto;
+    animation: rotate 60s linear infinite;
+    filter:drop-shadow(0 25px 40px rgba(0,0,0,0.45));
+  }
+  @keyframes rotate{ to{ transform:rotate(360deg); } }
+  .seal-static{
+    position:absolute;
+    animation:pulse-scale 5s ease-in-out infinite;
+  }
+  @keyframes pulse-scale{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.035); }
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:38px;
+    left:32px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:rgba(231,205,134,0.6);
+  }
+  .scroll-cue .line{
+    width:1px; height:34px;
+    background:linear-gradient(var(--gold-500), transparent);
+    position:relative;
+    overflow:hidden;
+  }
+  .scroll-cue .line::after{
+    content:"";
+    position:absolute;
+    top:-40px; left:0;
+    width:100%; height:40%;
+    background:var(--gold-300);
+    animation:cue-drop 2.2s ease-in-out infinite;
+  }
+  @keyframes cue-drop{
+    0%{ top:-40%; }
+    100%{ top:100%; }
+  }
+
+  .launch-screen{
+    position:fixed;
+    inset:0;
+    z-index:1100;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:32px;
+    background:linear-gradient(180deg, rgba(10,17,32,0.96), rgba(10,17,32,0.8));
+    color:var(--paper);
+    text-align:center;
+  }
+  .launch-screen.hidden{display:none;}
+  .launch-screen h1{
+    font-size:clamp(2.8rem, 6vw, 4.8rem);
+    margin-bottom:18px;
+    line-height:1.02;
+  }
+  .launch-screen p{
+    max-width:520px;
+    margin:0 auto 32px;
+    color:rgba(241,242,236,0.78);
+  }
+  .start-button{
+    border:none;
+    background:var(--gold-300);
+    color:var(--navy-950);
+    padding:18px 36px;
+    font-size:1rem;
+    font-weight:700;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 20px 40px rgba(0,0,0,0.18);
+    transition:transform .25s var(--ease), filter .25s var(--ease);
+  }
+  .start-button:hover{ transform:translateY(-2px); filter:brightness(1.03); }
+
+  .team-section{
+    padding-top:80px;
+    background:linear-gradient(180deg, #f6f7f1 0%, #eeeee6 100%);
+  }
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(220px, 1fr));
+    gap:24px;
+    margin-top:40px;
+  }
+  .team-card{
+    background:#fff;
+    border:1px solid var(--line);
+    padding:28px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 18px 40px rgba(0,0,0,0.06);
+  }
+  .team-avatar{
+    width:108px;
+    height:108px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--gold-500), var(--navy-700));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:2rem;
+    font-weight:700;
+    letter-spacing:-0.05em;
+  }
+  .team-card h4{
+    font-size:1.1rem;
+    margin:0 0 8px;
+  }
+  .team-card span{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    color:var(--gold-700);
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .team-card p{
+    font-size:0.92rem;
+    color:var(--ink-600);
+    margin:0;
+  }
+  @media (max-width:900px){
+    .team-grid{ grid-template-columns:repeat(2, minmax(220px, 1fr)); }
+  }
+  @media (max-width:620px){
+    .team-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ============ STATS STRIP ============ */
+  .stats{
+    background:var(--navy-950);
+    border-top:1px solid rgba(231,205,134,0.12);
+    padding:36px 0;
+  }
+  .stats .wrap{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:20px;
+    text-align:center;
+  }
+  .stat b{
+    font-family:'Fraunces', serif;
+    font-size:2.4rem;
+    color:var(--gold-300);
+    font-weight:600;
+    display:block;
+  }
+  .stat span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:rgba(241,242,236,0.55);
+  }
+
+  /* ============ GENERAL SECTION ============ */
+  .section{
+    padding:130px 0 100px;
+    scroll-margin-top:90px;
+    border-bottom:1px solid var(--line);
+  }
+  .section-head{
+    display:grid;
+    grid-template-columns:0.9fr 1.5fr;
+    gap:50px;
+    margin-bottom:64px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 3.4vw, 2.9rem);
+    line-height:1.12;
+    margin-top:14px;
+  }
+  .section-head .lede{
+    font-size:1.06rem;
+    color:var(--ink-600);
+    align-self:end;
+  }
+  .num-index{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.9rem;
+    color:var(--gold-700);
+  }
+
+  /* reveal animation base */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s var(--ease), transform .8s var(--ease);
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ============ THEORIST CARDS (Section 01) ============ */
+  .theorist-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+    margin-bottom:56px;
+  }
+  .theorist-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:32px 28px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .theorist-card::before{
+    content:"";
+    position:absolute; top:0; left:0;
+    width:100%; height:3px;
+    background:linear-gradient(90deg, var(--gold-500), var(--navy-700));
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .5s var(--ease);
+  }
+  .theorist-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-soft); }
+  .theorist-card:hover::before{ transform:scaleX(1); }
+  .theorist-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:var(--gold-700);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:block;
+  }
+  .theorist-card h4{
+    font-size:1.12rem;
+    margin-bottom:12px;
+    color:var(--navy-900);
+  }
+  .theorist-card p{ font-size:0.94rem; margin:0; }
+
+  .outcome-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .outcome-card{
+    background:var(--paper);
+    padding:30px 24px;
+    transition:background .35s var(--ease);
+  }
+  .outcome-card:hover{ background:#fff; }
+  .outcome-card .oi{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--gold-500);
+    font-size:0.8rem;
+    margin-bottom:16px;
+    display:block;
+  }
+  .outcome-card h4{ font-size:1.02rem; margin-bottom:8px; color:var(--navy-900); }
+  .outcome-card p{ font-size:0.87rem; margin:0; }
+
+  /* ============ FUNCTIONS (Section 02) ============ */
+  .pillar-row{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .pillar{
+    padding:44px 30px;
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    position:relative;
+    transition:background .35s var(--ease);
+  }
+  .pillar:last-child{ border-right:none; }
+  .pillar:hover{ background:#fff; }
+  .pillar .pn{
+    font-family:'Fraunces', serif;
+    font-size:2.6rem;
+    color:var(--paper-dim);
+    -webkit-text-stroke:1px var(--gold-500);
+    color:transparent;
+    display:block;
+    margin-bottom:18px;
+    transition:color .35s var(--ease);
+  }
+  .pillar:hover .pn{ color:var(--gold-300); }
+  .pillar h4{ font-size:1.18rem; margin-bottom:10px; color:var(--navy-900); }
+  .pillar p{ font-size:0.93rem; }
+
+  /* ============ TYPOLOGY TABLE (Section 03) ============ */
+  .style-table{ margin-bottom:80px; }
+  .style-row{
+    display:grid;
+    grid-template-columns:1fr 1.3fr 1.6fr;
+    gap:24px;
+    align-items:center;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .style-row.head{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--ink-400);
+    padding-bottom:14px;
+  }
+  .style-row h4{ font-size:1.08rem; color:var(--navy-900); }
+  .style-row p{ font-size:0.9rem; margin:0; }
+  .autonomy-bar{
+    height:6px;
+    background:var(--paper-dim);
+    border-radius:3px;
+    overflow:hidden;
+    position:relative;
+  }
+  .autonomy-fill{
+    position:absolute; left:0; top:0; bottom:0;
+    width:0%;
+    background:linear-gradient(90deg, var(--navy-700), var(--gold-500));
+    border-radius:3px;
+    transition:width 1.4s var(--ease);
+  }
+  .autonomy-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--ink-400);
+    margin-top:6px;
+    display:block;
+  }
+
+  .traits-intro{ margin-bottom:32px; }
+  .traits-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+    gap:12px;
+    perspective:1000px;
+  }
+  .trait-card{
+    height:150px;
+    cursor:pointer;
+  }
+  .trait-inner{
+    position:relative;
+    width:100%; height:100%;
+    transform-style:preserve-3d;
+    transition:transform .6s var(--ease);
+  }
+  .trait-card.flipped .trait-inner,
+  .trait-card:hover .trait-inner{ transform:rotateY(180deg); }
+  .trait-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:4px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .trait-front{
+    background:var(--navy-900);
+    color:#fff;
+    border:1px solid var(--navy-700);
+  }
+  .trait-front .tf-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--gold-500);
+  }
+  .trait-front .tf-name{
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;
+    font-weight:500;
+    line-height:1.2;
+  }
+  .trait-back{
+    background:var(--gold-300);
+    color:var(--navy-950);
+    transform:rotateY(180deg);
+    font-size:0.78rem;
+    line-height:1.4;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+  }
+
+  /* ============ CIVIC ENGAGEMENT (Section 04) ============ */
+  .civic-split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    margin-bottom:70px;
+  }
+  .civic-card{
+    background:var(--navy-950);
+    color:var(--paper);
+    padding:40px 34px;
+    border-radius:4px;
+    position:relative;
+    overflow:hidden;
+  }
+  .civic-card.alt{ background:var(--navy-800); }
+  .civic-card .cc-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--gold-300);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-bottom:16px;
+    display:block;
+  }
+  .civic-card h4{ color:#fff; font-size:1.3rem; margin-bottom:14px; }
+  .civic-card p{ color:rgba(241,242,236,0.68); font-size:0.94rem; }
+
+  .concept-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:20px;
+    margin-bottom:80px;
+  }
+  .concept-card{
+    border:1px solid var(--line);
+    background:#fff;
+    padding:26px 22px;
+    border-radius:4px;
+    transition:border-color .3s var(--ease), transform .3s var(--ease);
+  }
+  .concept-card:hover{ border-color:var(--gold-500); transform:translateY(-4px); }
+  .concept-card h4{ font-size:1rem; margin-bottom:8px; color:var(--navy-900); }
+  .concept-card p{ font-size:0.86rem; margin:0; }
+
+  .timeline{
+    position:relative;
+    padding-left:50px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:14px; top:6px; bottom:6px;
+    width:2px;
+    background:var(--line);
+  }
+  .timeline-fill{
+    position:absolute;
+    left:14px; top:6px;
+    width:2px;
+    height:0%;
+    background:linear-gradient(var(--gold-500), var(--navy-700));
+    transition:height 1.6s var(--ease);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:44px;
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-50px; top:2px;
+    width:14px; height:14px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--navy-700);
+    z-index:2;
+    transition:border-color .4s var(--ease), background .4s var(--ease);
+  }
+  .tl-item.in::before{ background:var(--gold-500); border-color:var(--gold-500); }
+  .tl-item h4{ font-size:1.02rem; margin-bottom:6px; color:var(--navy-900); }
+  .tl-item p{ font-size:0.9rem; margin:0; }
+
+  /* ============ ETHICS (Section 05) ============ */
+  .ethics-section{
+    background:var(--navy-950);
+    color:var(--paper);
+  }
+  .ethics-section .num-index{ color:var(--gold-500); }
+  .ethics-section .eyebrow{ color:var(--oxblood-400); }
+  .ethics-section .eyebrow::before{ background:var(--oxblood-400); }
+  .ethics-section h2{ color:#fff; }
+  .ethics-section .lede{ color:rgba(241,242,236,0.65); }
+  .ethics-section p{ color:rgba(241,242,236,0.62); }
+
+  .verse-tag{
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    color:var(--gold-300);
+    border:1px solid rgba(231,205,134,0.3);
+    padding:8px 16px;
+    border-radius:30px;
+    margin-bottom:44px;
+  }
+  .verse-tag b{ color:var(--oxblood-400); }
+
+  .tabs{
+    display:flex;
+    gap:6px;
+    margin-bottom:36px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    background:none;
+    border:1px solid rgba(231,205,134,0.25);
+    color:rgba(241,242,236,0.6);
+    padding:11px 20px;
+    border-radius:30px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:all .3s var(--ease);
+  }
+  .tab-btn:hover{ color:var(--paper); border-color:var(--gold-300); }
+  .tab-btn.active{ background:var(--gold-300); color:var(--navy-950); border-color:var(--gold-300); }
+
+  .tab-panel{
+    display:none;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px;
+  }
+  .tab-panel.active{ display:grid; }
+  .virtue{
+    border:1px solid rgba(231,205,134,0.14);
+    border-radius:4px;
+    padding:22px 24px;
+    background:rgba(255,255,255,0.02);
+    transition:border-color .3s var(--ease), background .3s var(--ease);
+  }
+  .virtue:hover{ border-color:var(--oxblood-400); background:rgba(122,46,56,0.12); }
+  .virtue h4{ font-size:1rem; color:#fff; margin-bottom:8px; font-weight:500; }
+  .virtue p{ font-size:0.87rem; margin:0; }
+
+  .cost-box{
+    margin-top:56px;
+    border-left:2px solid var(--oxblood-400);
+    padding:8px 0 8px 28px;
+  }
+  .cost-box p{ font-size:1.02rem; font-style:italic; color:rgba(241,242,236,0.78); }
+
+  /* ============ CONCLUSION (Section 06) ============ */
+  .conclusion-section{
+    padding:130px 0 0;
+    border-bottom:none;
+  }
+  .pull-quote{
+    max-width:820px;
+    margin:50px auto 70px;
+    text-align:center;
+  }
+  .pull-quote p{
+    font-family:'Fraunces', serif;
+    font-size:clamp(1.5rem, 3vw, 2.1rem);
+    font-weight:500;
+    font-style:italic;
+    color:var(--navy-900);
+    line-height:1.4;
+  }
+  .pull-quote span{
+    display:block;
+    margin-top:20px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold-700);
+  }
+  .conclusion-body{
+    max-width:760px;
+    margin:0 auto 80px;
+  }
+  .conclusion-body p{ font-size:1.02rem; }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--navy-950);
+    color:rgba(241,242,236,0.55);
+    padding:70px 0 34px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:50px;
+    border-bottom:1px solid rgba(231,205,134,0.12);
+  }
+  .footer-brand{ display:flex; gap:14px; align-items:flex-start; }
+  .footer-brand .mark{
+    width:42px; height:42px;
+    border-radius:50%;
+    border:1px solid var(--gold-500);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    color:var(--gold-300);
+    flex-shrink:0;
+  }
+  .footer-brand h4{ color:#fff; font-size:1.15rem; margin-bottom:6px; }
+  .footer-brand p{ font-size:0.85rem; margin:0; max-width:280px; }
+  .footer-col span{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold-500);
+    margin-bottom:16px;
+  }
+  .footer-col a{
+    display:block;
+    font-size:0.87rem;
+    color:rgba(241,242,236,0.6);
+    margin-bottom:10px;
+    transition:color .25s var(--ease);
+  }
+  .footer-col a:hover{ color:var(--gold-300); }
+  .footer-bottom{
+    padding-top:28px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:rgba(241,242,236,0.4);
+    letter-spacing:0.03em;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .navlinks{
+      position:fixed;
+      top:72px; left:0; right:0;
+      background:var(--navy-950);
+      flex-direction:column;
+      padding:12px;
+      gap:2px;
+      border-bottom:1px solid rgba(231,205,134,0.15);
+      transform:translateY(-130%);
+      transition:transform .4s var(--ease);
+    }
+    .navlinks.open{ transform:translateY(0); }
+    .navlinks a{ justify-content:flex-start; padding:14px 16px; }
+    .nav-toggle{ display:flex; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .seal-wrap{ order:-1; margin-bottom:20px; }
+    .seal{ width:220px; }
+    .stats .wrap{ grid-template-columns:repeat(2,1fr); gap:30px; }
+    .section-head{ grid-template-columns:1fr; gap:18px; }
+    .theorist-grid{ grid-template-columns:1fr; }
+    .outcome-grid{ grid-template-columns:1fr 1fr; }
+    .pillar-row{ grid-template-columns:1fr; }
+    .pillar{ border-right:none; }
+    .style-row{ grid-template-columns:1fr; gap:10px; }
+    .style-row.head{ display:none; }
+    .civic-split{ grid-template-columns:1fr; }
+    .concept-grid{ grid-template-columns:1fr 1fr; }
+    .tab-panel{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:560px){
+    .wrap{ padding:0 20px; }
+    nav{ padding:0 20px; }
+    .outcome-grid{ grid-template-columns:1fr; }
+    .concept-grid{ grid-template-columns:1fr; }
+  }
+
+  .floating-focus-overlay{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    backdrop-filter:blur(18px);
+    background:rgba(10,17,32,0.78);
+    z-index:1200;
+    padding:24px;
+  }
+  .floating-focus-overlay.open{
+    display:flex;
+  }
+  .floating-focus-card{
+    max-width:720px;
+    width:100%;
+    background:#fff;
+    border-radius:24px;
+    padding:36px;
+    box-shadow:0 28px 70px rgba(0,0,0,0.25);
+    transform:scale(0.9);
+    opacity:0;
+    transition:transform .28s var(--ease), opacity .28s var(--ease);
+  }
+  .floating-focus-overlay.open .floating-focus-card{
+    transform:scale(1);
+    opacity:1;
+  }
+  .floating-focus-card h2{
+    margin-top:0;
+    font-size:2.1rem;
+    color:var(--navy-950);
+    line-height:1.02;
+  }
+  .floating-focus-card p{
+    margin-top:20px;
+    font-size:1rem;
+    line-height:1.75;
+    color:var(--ink-700);
+  }
+  .close-focus{
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    background:var(--navy-950);
+    color:var(--paper);
+    font-size:1.45rem;
+    cursor:pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold-500);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="launch-screen" id="launchScreen">
+  <h1>Welcome to NSTP Group 3</h1>
+  <p>Start your journey with the team page, then explore our leadership framework and civic values.</p>
+  <button class="start-button" id="startButton" type="button">Start</button>
+</div>
+
+<header>
+  <nav>
+    <a href="#hero" class="brand" aria-label="Back to top">
+      <span class="mark">G3</span>
+      <span class="brand-text"><b>NSTP Group 3</b><span>BSIT 1-A · Report</span></span>
+    </a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#framework" data-nav><i>01</i>Framework</a></li>
+      <li><a href="#functions" data-nav><i>02</i>Functions</a></li>
+      <li><a href="#typology" data-nav><i>03</i>Typology</a></li>
+      <li><a href="#civic" data-nav><i>04</i>Civic Engagement</a></li>
+      <li><a href="#ethics" data-nav><i>05</i>Ethical Mandate</a></li>
+      <li><a href="#conclusion" data-nav><i>06</i>Conclusion</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-eyebrow">National Service Training Program · Civic Welfare Training Service</div>
+      <h1>Empowering the<br><em>Next Generation</em></h1>
+      <p class="subtitle">A strategic framework for leadership and civic excellence — synthesizing theory, function, character, and ethical mandate into a single working model for tomorrow's leaders.</p>
+      <div class="hero-meta">
+        <div><span>Prepared by</span><strong>NSTP Group 3</strong></div>
+        <div><span>Section</span><strong>BSIT 1-A</strong></div>
+        <div><span>Framework</span><strong>6 Pillars</strong></div>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <svg class="seal" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="circlePath" d="M 200,200 m -150,0 a 150,150 0 1,1 300,0 a 150,150 0 1,1 -300,0" />
+        </defs>
+        <circle cx="200" cy="200" r="188" fill="none" stroke="rgba(231,205,134,0.18)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(231,205,134,0.4)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="112" fill="none" stroke="rgba(231,205,134,0.18)" stroke-width="1"/>
+        <text fill="#E7CD86" font-family="IBM Plex Mono, monospace" font-size="13.5" letter-spacing="4">
+          <textPath href="#circlePath" startOffset="0%">BSIT 1-A · NSTP GROUP 3 · CIVIC EXCELLENCE · </textPath>
+        </text>
+        <g stroke="rgba(231,205,134,0.55)" stroke-width="1">
+          <line x1="200" y1="50" x2="200" y2="88"/>
+          <line x1="200" y1="312" x2="200" y2="350"/>
+          <line x1="50" y1="200" x2="88" y2="200"/>
+          <line x1="312" y1="200" x2="350" y2="200"/>
+        </g>
+      </svg>
+      <svg class="seal-static" viewBox="0 0 120 120" width="120" height="120">
+        <polygon points="60,14 100,34 100,72 60,106 20,72 20,34" fill="none" stroke="#E7CD86" stroke-width="1.4"/>
+        <polygon points="60,34 84,46 84,68 60,86 36,68 36,46" fill="none" stroke="#C79A3C" stroke-width="1"/>
+        <line x1="60" y1="46" x2="60" y2="72" stroke="#E7CD86" stroke-width="1.6"/>
+        <line x1="48" y1="58" x2="72" y2="58" stroke="#E7CD86" stroke-width="1.6"/>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span>Scroll to explore</div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="section team-section reveal" id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Team</div>
+        <h2>NSTP Group 3</h2>
+      </div>
+      <p class="lede">Meet the group behind this report. Roles shown below include leader, web creator, and members.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">L</div>
+        <h4>Leader</h4>
+        <span>Group Coordinator</span>
+        <p>janos</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">C</div>
+        <h4>Web Creator</h4>
+        <span>Interface Designer</span>
+        <p>dandan</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">J</div>
+        <h4>Member</h4>
+        <span>Team Contributor</span>
+        <p>?</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">M</div>
+        <h4>Member</h4>
+        <span>Team Contributor</span>
+        <p>?</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">P</div>
+        <h4>Member</h4>
+        <span>Team Contributor</span>
+        <p>?</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">E</div>
+        <h4>Member</h4>
+        <span>Team Contributor</span>
+        <p>?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b data-count="6">0</b><span>Framework Pillars</span></div>
+    <div class="stat"><b data-count="21">0</b><span>Indispensable Traits</span></div>
+    <div class="stat"><b data-count="3">0</b><span>Leadership Styles</span></div>
+    <div class="stat"><b data-count="2">0</b><span>Biblical Anchors</span></div>
+  </div>
+</div>
+
+<!-- ============ 01 FRAMEWORK ============ -->
+<section class="section" id="framework">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Section 01</div>
+        <h2>The Theoretical<br>Architecture of Leadership</h2>
+      </div>
+      <p class="lede">Leadership is far more than a static position or a title on an organizational chart — it is a dynamic, strategic necessity essential for the survival and success of any collective enterprise. Without a guiding force, fragmented energy becomes the precursor to organizational failure.</p>
+    </div>
+
+    <div class="theorist-grid">
+      <div class="theorist-card reveal">
+        <span class="tag">Fedler · 1967</span>
+        <h4>Leadership as a Distinguishing Attribute</h4>
+        <p>Leadership first serves to distinguish specific individuals within an organization who provide the essential direction and guidance required for others to function.</p>
+      </div>
+      <div class="theorist-card reveal">
+        <span class="tag">Koontz &amp; O'Donnell · 1981</span>
+        <h4>The Art of Induction and Ability</h4>
+        <p>Leadership is a specific capability — the "art of inducing subordinates to accomplish their assignment with zeal and confidence."</p>
+      </div>
+      <div class="theorist-card reveal">
+        <span class="tag">Terry &amp; Franklin · 1982</span>
+        <h4>A Reciprocal Relationship</h4>
+        <p>A functional relationship in which the leader influences others to work together willingly toward goals desired by both the leader and the group.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-bottom:24px;">
+      <h4 style="font-size:1.15rem; color:var(--navy-900);">When leadership is executed as a planned process, it produces four strategic outcomes:</h4>
+    </div>
+    <div class="outcome-grid reveal">
+      <div class="outcome-card"><span class="oi">01</span><h4>Collaborative Excellence</h4><p>Challenges individuals toward an ever-expanding vision of excellence, achieving both organizational and professional objectives.</p></div>
+      <div class="outcome-card"><span class="oi">02</span><h4>Creative Environments</h4><p>Fosters secure, "threat-free" environments so individual creative talents are utilized to their highest potential.</p></div>
+      <div class="outcome-card"><span class="oi">03</span><h4>Unified Problem Solving</h4><p>Builds mutually satisfying relationships that strengthen the group's capacity for effective, collective problem-solving.</p></div>
+      <div class="outcome-card"><span class="oi">04</span><h4>Resource Optimization</h4><p>Ensures the most efficient and strategic deployment of both material and human resources.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 FUNCTIONS ============ -->
+<section class="section" id="functions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Section 02</div>
+        <h2>Core Functions:<br>From Vision to Execution</h2>
+      </div>
+      <p class="lede">The functional application of leadership is the vital bridge between conceptual theory and tangible results. Drawing on the research of Villamargo (as cited by Coloma &amp; Herrera, 2004), three primary mandates define the strategic leader.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="pillar-row reveal">
+      <div class="pillar">
+        <span class="pn">01</span>
+        <h4>Providing Vision</h4>
+        <p>A leader develops the organization's strategic trajectory through "participatory management" — rooted in the philosophy that several heads are better than one, ensuring robust buy-in and a more resilient strategy.</p>
+      </div>
+      <div class="pillar">
+        <span class="pn">02</span>
+        <h4>Achieving Goals</h4>
+        <p>To transform vision into reality, a leader facilitates clear objectives and knows how to motivate co-workers — the indispensable ingredient for high-quality output and consistent performance.</p>
+      </div>
+      <div class="pillar">
+        <span class="pn">03</span>
+        <h4>Initiating Camaraderie</h4>
+        <p>Because organizations comprise diverse individuals, conflict is inevitable. A leader proactively resolves misunderstandings, maintaining harmony that prevents organizational decay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 TYPOLOGY ============ -->
+<section class="section" id="typology">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Section 03</div>
+        <h2>Typologies and the<br>Character Matrix</h2>
+      </div>
+      <p class="lede">A leader's specific style and personal traits create the "strong personality" required to influence others effectively — a matrix that determines the health of the organizational ecosystem.</p>
+    </div>
+
+    <div class="style-table reveal">
+      <div class="style-row head"><span>Leadership Type</span><span>Basis / Philosophy</span><span>Impact on Follower Autonomy</span></div>
+      <div class="style-row">
+        <h4>Authoritative</h4>
+        <p>Driven by fear and directed requirements.</p>
+        <div>
+          <div class="autonomy-bar"><div class="autonomy-fill" data-fill="18"></div></div>
+          <span class="autonomy-label">Low autonomy — followers act only on specific command</span>
+        </div>
+      </div>
+      <div class="style-row">
+        <h4>Persuasive / Democratic</h4>
+        <p>Practices the philosophy of participative management.</p>
+        <div>
+          <div class="autonomy-bar"><div class="autonomy-fill" data-fill="58"></div></div>
+          <span class="autonomy-label">Balanced — followers are active participants</span>
+        </div>
+      </div>
+      <div class="style-row">
+        <h4>Free-Rein (Laissez-Faire)</h4>
+        <p>Allows followers to do what they want.</p>
+        <div>
+          <div class="autonomy-bar"><div class="autonomy-fill" data-fill="94"></div></div>
+          <span class="autonomy-label">High — maximum individual autonomy, minimal interference</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="traits-intro reveal">
+      <h4 id="traitsHeading" style="font-size:1.3rem; color:var(--navy-900); margin-bottom:10px; cursor:pointer;">The 21 Indispensable Traits</h4>
+      <p style="max-width:640px;">Beyond style, a leader must possess a specific set of internal characteristics. Tap or hover any card to reveal what each trait means in practice.</p>
+    </div>
+    <div class="traits-grid reveal" id="traitsGrid"></div>
+  </div>
+</section>
+
+<div class="floating-focus-overlay" id="traitsOverlay" aria-hidden="true">
+  <div class="floating-focus-card">
+    <button class="close-focus" id="closeTraitsOverlay" type="button" aria-label="Close traits focus">×</button>
+    <h2>The 21 Indispensable Traits</h2>
+    <p>Beyond style, a leader must possess a specific set of internal characteristics. Tap or hover any card to reveal what each trait means in practice.</p>
+  </div>
+</div>
+
+<!-- ============ 04 CIVIC ENGAGEMENT ============ -->
+<section class="section" id="civic">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Section 04</div>
+        <h2>Civic Engagement:<br>The Leader as Social Architect</h2>
+      </div>
+      <p class="lede">Civic engagement is the strategic vehicle through which leaders drive community improvement — the transition from managing internal teams to shaping the future of the community.</p>
+    </div>
+
+    <div class="civic-split reveal">
+      <div class="civic-card">
+        <span class="cc-eyebrow">Political Activities</span>
+        <h4>Collective Action Through Process</h4>
+        <p>Efforts directed toward collective action and solving problems through the political process — engaging structures that govern shared community life.</p>
+      </div>
+      <div class="civic-card alt">
+        <span class="cc-eyebrow">Community Service Activities</span>
+        <h4>The Individual's Duty of Service</h4>
+        <p>The responsibility to embrace service that strengthens the local community, translating civic values into direct, tangible action.</p>
+      </div>
+    </div>
+
+    <h4 style="font-size:1.3rem; color:var(--navy-900); margin-bottom:24px;" class="reveal">The Anatomy of Engagement</h4>
+    <div class="concept-grid reveal">
+      <div class="concept-card"><h4>Civic Competencies</h4><p>The awareness and understanding of what it means to be a citizen.</p></div>
+      <div class="concept-card"><h4>Citizenship</h4><p>A universal "compact of rights and obligations" that binds citizens and states, shaped by local circumstance.</p></div>
+      <div class="concept-card"><h4>Social Capital</h4><p>The shared knowledge, norms, and rules groups bring to recurrent activities, driving economic growth.</p></div>
+      <div class="concept-card"><h4>Collective Action</h4><p>Joint action taken by a group of people toward a common goal within the larger civil society.</p></div>
+    </div>
+
+    <h4 style="font-size:1.3rem; color:var(--navy-900); margin-bottom:32px;" class="reveal">The Path to Active Citizenship</h4>
+    <div class="timeline reveal" id="timeline">
+      <div class="timeline-fill" id="timelineFill"></div>
+      <div class="tl-item"><h4>Exercising Voting Rights</h4><p>Full participation in the ballot as a foundational civic duty.</p></div>
+      <div class="tl-item"><h4>Direct Decision-Making</h4><p>Engaging in decision-making capabilities within local structures.</p></div>
+      <div class="tl-item"><h4>Consultative &amp; Advisory Roles</h4><p>Playing advisory roles for community-based organizations.</p></div>
+      <div class="tl-item"><h4>National Service Programs</h4><p>Participating in service programs designed to support national development.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 ETHICS ============ -->
+<section class="section ethics-section" id="ethics">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Section 05</div>
+        <h2>The Ethical Mandate:<br>Christian Leadership</h2>
+      </div>
+      <p class="lede">Christian leadership represents a unique intersection where professional skill meets spiritual empowerment. According to Mark Fillingham, it springs from discipleship — corporate in nature, rooted in character, and centered on service.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="verse-tag"><b>Standard</b> I Timothy 3:1–15 &amp; Titus 1:5–9</div>
+    </div>
+
+    <div class="tabs reveal" id="tabs">
+      <button class="tab-btn active" data-tab="integrity">Personal Integrity</button>
+      <button class="tab-btn" data-tab="relations">Interpersonal Relations</button>
+      <button class="tab-btn" data-tab="managerial">Managerial Competence</button>
+    </div>
+
+    <div class="tab-panel active reveal" data-panel="integrity">
+      <div class="virtue"><h4>Above Reproach</h4><p>Maintaining an immaculate life and good reputation that attracts others to the faith.</p></div>
+      <div class="virtue"><h4>Temperate</h4><p>Having a clear perspective and prioritizing the things God deems important.</p></div>
+      <div class="virtue"><h4>Prudent</h4><p>Demonstrating maturity and a healthy dependence on God, balanced with self-worth.</p></div>
+      <div class="virtue"><h4>Respectable</h4><p>Behavior and attitudes that command respect, even from those outside the faith.</p></div>
+      <div class="virtue"><h4>Not Addicted to Wine</h4><p>Ensuring no habit or hobby demands too high a place in one's time and attention.</p></div>
+      <div class="virtue"><h4>Not Self-Willed</h4><p>Rejecting the vanity and pride that lead to being un-submissive and self-pleasing.</p></div>
+      <div class="virtue"><h4>Not Quick-Tempered</h4><p>Meeting frustration with a Christ-like response to achieve a Christ-like outcome.</p></div>
+      <div class="virtue"><h4>Free From Love of Money</h4><p>Ensuring earthly treasures do not disqualify one from spiritual leadership.</p></div>
+    </div>
+
+    <div class="tab-panel" data-panel="relations">
+      <div class="virtue"><h4>Husband of One Wife</h4><p>Maintaining relationship integrity and rejecting worldly attitudes toward relationships.</p></div>
+      <div class="virtue"><h4>Hospitable</h4><p>Demonstrating sacrificial love and practical care for others.</p></div>
+      <div class="virtue"><h4>Not Pugnacious</h4><p>Avoiding physical and verbal violence, including gossip and bitter criticism.</p></div>
+      <div class="virtue"><h4>Uncontentious</h4><p>Refusing to be quarrelsome; recognizing no one person has a monopoly on wisdom.</p></div>
+      <div class="virtue"><h4>Gentle</h4><p>Treating subordinates with kindness rather than harshness to inspire affection and commitment.</p></div>
+    </div>
+
+    <div class="tab-panel" data-panel="managerial">
+      <div class="virtue"><h4>Able to Teach</h4><p>A "heart activity" as much as a "head activity" — investing time to learn so as to embrace admonishing and corrective teaching.</p></div>
+      <div class="virtue"><h4>Managing the Household Well</h4><p>Leadership begins at home; effectiveness there is a mandatory prerequisite for leading the community or church.</p></div>
+    </div>
+
+    <div class="cost-box reveal">
+      <p>"This model is described as costly — it requires the deliberate rejection of worldly attitudes in favor of biblical standards, the ultimate synthesis of professional excellence and deep ethical grounding."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 CONCLUSION ============ -->
+<section class="section conclusion-section" id="conclusion">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:20px;">
+      <div>
+        <div class="eyebrow">Section 06</div>
+        <h2>A Call to<br>Youth Leadership</h2>
+      </div>
+      <p class="lede">The challenges of the modern world require a new generation of leaders who can seamlessly integrate the 21 indispensable character traits with a robust commitment to civic engagement and high ethical standards.</p>
+    </div>
+
+    <div class="conclusion-body reveal">
+      <p>Whether operating in a secular or faith-based environment, the principles of participatory vision, the development of social capital, and the maintenance of personal integrity remain universal. The integration of theoretical understanding, functional execution, character development, and civic responsibility is the only way for today's youth to meet the complex leadership challenges of the future.</p>
+    </div>
+
+    <div class="pull-quote reveal">
+      <p>"Excellence is not a static achievement but a planned process of influencing others toward a better tomorrow."</p>
+      <span>— The Strategic Imperative</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="mark">G3</span>
+        <div>
+          <h4>NSTP Group 3</h4>
+          <p>BSIT 1-A · National Service Training Program — Civic Welfare Training Service. A strategic framework report on leadership and civic excellence.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span>Report Sections</span>
+        <a href="#framework">01 — Framework</a>
+        <a href="#functions">02 — Functions</a>
+        <a href="#typology">03 — Typology</a>
+      </div>
+      <div class="footer-col">
+        <span>Continued</span>
+        <a href="#civic">04 — Civic Engagement</a>
+        <a href="#ethics">05 — Ethical Mandate</a>
+        <a href="#conclusion">06 — Conclusion</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Empowering the Next Generation — Strategic Framework Report</span>
+      <span>BSIT 1-A · NSTP Group 3</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---------- Scroll progress ----------
+  const progress = document.getElementById('progress');
+  const startSound = new Audio('shidenbeatsmusic-sound-effects-finger-snap-with-reverb-113861 (1).wav');
+  const clickSound = new Audio('xmersounds-soft-treble-fast-collect-fade-out-ending-sound-effect-416828.wav');
+  startSound.preload = 'auto';
+  clickSound.preload = 'auto';
+  startSound.volume = 0.95;
+  clickSound.volume = 0.85;
+
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+  }
+  document.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  // ---------- Start screen button ----------
+  const launchScreen = document.getElementById('launchScreen');
+  const startButton = document.getElementById('startButton');
+  const teamSection = document.getElementById('team');
+  const traitsHeading = document.getElementById('traitsHeading');
+  const traitsOverlay = document.getElementById('traitsOverlay');
+  const closeTraitsOverlay = document.getElementById('closeTraitsOverlay');
+
+  startButton.addEventListener('click', () => {
+    launchScreen.classList.add('hidden');
+    startSound.currentTime = 0;
+    startSound.play().catch(() => {});
+    if(teamSection){
+      teamSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  traitsHeading.addEventListener('click', () => {
+    clickSound.currentTime = 0;
+    clickSound.play().catch(() => {});
+    traitsOverlay.classList.add('open');
+    traitsOverlay.setAttribute('aria-hidden', 'false');
+  });
+  closeTraitsOverlay.addEventListener('click', () => {
+    traitsOverlay.classList.remove('open');
+    traitsOverlay.setAttribute('aria-hidden', 'true');
+  });
+  traitsOverlay.addEventListener('click', (event) => {
+    if(event.target === traitsOverlay){
+      traitsOverlay.classList.remove('open');
+      traitsOverlay.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if(event.target.closest('#startButton') || event.target.closest('#traitsHeading') || event.target.closest('#closeTraitsOverlay')) return;
+    const clickable = event.target.closest('button, a, .team-card, .tab-btn, .navlinks a');
+    if(clickable){
+      clickSound.currentTime = 0;
+      clickSound.play().catch(() => {});
+    }
+  });
+
+  // ---------- Mobile nav toggle ----------
+  const navToggle = document.getElementById('navToggle');
+  const navlinks = document.getElementById('navlinks');
+  navToggle.addEventListener('click', function(){
+    const open = navlinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navlinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // ---------- Active nav highlighting ----------
+  const sections = document.querySelectorAll('section[id]');
+  const navA = document.querySelectorAll('.navlinks a[data-nav]');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.getAttribute('id');
+        navA.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => navObserver.observe(s));
+
+  // ---------- Reveal on scroll ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if(entry.isIntersecting){
+        setTimeout(() => entry.target.classList.add('in'), i * 40);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ---------- Counters ----------
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        let cur = 0;
+        const step = Math.max(1, Math.round(target / 40));
+        const timer = setInterval(() => {
+          cur += step;
+          if(cur >= target){ cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.6 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // ---------- Autonomy bars ----------
+  const bars = document.querySelectorAll('.autonomy-fill');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.width = entry.target.getAttribute('data-fill') + '%';
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  bars.forEach(b => barObserver.observe(b));
+
+  // ---------- Timeline fill + dots ----------
+  const timeline = document.getElementById('timeline');
+  const timelineFill = document.getElementById('timelineFill');
+  const tlItems = document.querySelectorAll('.tl-item');
+  const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        timelineFill.style.height = '100%';
+        tlItems.forEach((item, i) => setTimeout(() => item.classList.add('in'), i * 300 + 200));
+        timelineObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  if(timeline) timelineObserver.observe(timeline);
+
+  // ---------- Ethics tabs ----------
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector('.tab-panel[data-panel="' + btn.getAttribute('data-tab') + '"]').classList.add('active');
+    });
+  });
+
+  // ---------- Build 21 traits grid ----------
+  const traits = [
+    ["Adaptability","The critical ability to adjust and remain effective in changing situations."],
+    ["Considerateness","Maintaining a consistent posture of thoughtfulness and kindness toward others."],
+    ["Dedication","A deep, unwavering devotion to one's duty and the mission."],
+    ["Dignity","Preserving a quality of honor and excellence in all professional conduct."],
+    ["Faith","A resolute confidence and dependence on a person or principle, even absent evidence."],
+    ["Experience","Wisdom and perspective gained through undergone situations, guiding future action."],
+    ["Honesty","Essential trustworthiness and transparency in all professional and personal dealings."],
+    ["Initiative","The drive to make the first move and act properly without being prompted."],
+    ["Integrity","Maintaining an unyielding uprightness of character and moral consistency."],
+    ["Judgment","The ability to reach sound, reasoned, and timely decisions."],
+    ["Justice","The commitment to maintaining impartiality and righteousness in group dealings."],
+    ["Kindness","Possessing a gentleness of heart and a fundamental humanness in leadership."],
+    ["Knowledge","Foundational information and expertise essential for informed decision-making."],
+    ["Loyalty","Consistent faithfulness to the group, its members, and the overarching mission."],
+    ["Strong Personality","Distinguishing characteristics that allow a leader to easily influence others."],
+    ["Persuasiveness","The strategic power to move others to action through inducement, not force."],
+    ["Poise","Maintaining dignity and composure in one's bearing and response to pressure."],
+    ["Resourcefulness","The capacity for finding or adapting means to succeed in any situation."],
+    ["Tact","An intuitive appreciation of what is fit and right, without offending others."],
+    ["Thoughtfulness","Manifesting a genuine and active regard for the specific needs of others."],
+    ["Unselfishness","The discipline of not regarding one's own interests above the interests of others."]
+  ];
+  const grid = document.getElementById('traitsGrid');
+  traits.forEach((t, i) => {
+    const card = document.createElement('div');
+    card.className = 'trait-card';
+    card.innerHTML =
+      '<div class="trait-inner">' +
+        '<div class="trait-face trait-front"><span class="tf-num">' + String(i+1).padStart(2,'0') + '</span><span class="tf-name">' + t[0] + '</span></div>' +
+        '<div class="trait-face trait-back">' + t[1] + '</div>' +
+      '</div>';
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+    grid.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
